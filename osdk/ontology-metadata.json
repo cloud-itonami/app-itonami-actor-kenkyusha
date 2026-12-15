@@ -1,0 +1,2313 @@
+{
+  "actionTypes": {
+    "complete-actor-run": {
+      "apiName": "complete-actor-run",
+      "description": "Marks an ActorRun as completed by setting the completedTimestamp and isSuccessful flag.",
+      "displayName": "Complete Actor Run",
+      "operations": [
+        {
+          "objectTypeApiName": "ActorRun",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "completedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "frontiersDetected": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FrontiersDetected",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isSuccessful": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSuccessful",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.complete-actor-run",
+      "status": "ACTIVE"
+    },
+    "detect-research-frontier": {
+      "apiName": "detect-research-frontier",
+      "description": "Creates a new ResearchFrontier record when the actor-kenkyusha mesh workflow identifies an active frontier within a discipline.",
+      "displayName": "Detect Research Frontier",
+      "operations": [
+        {
+          "objectTypeApiName": "ResearchFrontier",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "detectionTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DetectionTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "disciplineName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisciplineName",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "frontierLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FrontierLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.detect-research-frontier",
+      "status": "ACTIVE"
+    },
+    "gather-citation-evidence": {
+      "apiName": "gather-citation-evidence",
+      "description": "Creates a new CitationEvidence record by retrieving a citation-grounded source relevant to a hypothesis.",
+      "displayName": "Gather Citation Evidence",
+      "operations": [
+        {
+          "objectTypeApiName": "CitationEvidence",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isPeerReviewed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPeerReviewed",
+          "required": false,
+          "typeClasses": []
+        },
+        "relevanceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RelevanceScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "retrievalTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RetrievalTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceDoi": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceDoi",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.gather-citation-evidence",
+      "status": "ACTIVE"
+    },
+    "propose-hypothesis": {
+      "apiName": "propose-hypothesis",
+      "description": "Creates a new Hypothesis record proposing a falsifiable hypothesis in response to a detected research frontier.",
+      "displayName": "Propose Hypothesis",
+      "operations": [
+        {
+          "objectTypeApiName": "Hypothesis",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "evidenceCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EvidenceCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hypothesisStatement": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HypothesisStatement",
+          "required": true,
+          "typeClasses": []
+        },
+        "isFalsifiable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFalsifiable",
+          "required": false,
+          "typeClasses": []
+        },
+        "proposedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProposedTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.propose-hypothesis",
+      "status": "ACTIVE"
+    },
+    "register-academic-discipline": {
+      "apiName": "register-academic-discipline",
+      "description": "Creates a new AcademicDiscipline record to begin monitoring a discipline for research frontiers.",
+      "displayName": "Register Academic Discipline",
+      "operations": [
+        {
+          "objectTypeApiName": "AcademicDiscipline",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "activeFrontierCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ActiveFrontierCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "disciplineCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisciplineCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "disciplineName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisciplineName",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isMonitored": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsMonitored",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastScanTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastScanTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-academic-discipline",
+      "status": "ACTIVE"
+    },
+    "start-actor-run": {
+      "apiName": "start-actor-run",
+      "description": "Creates a new ActorRun record when a KSE mesh trigger initiates execution of the kenkyusha workflow.",
+      "displayName": "Start Actor Run",
+      "operations": [
+        {
+          "objectTypeApiName": "ActorRun",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "completedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "frontiersDetected": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FrontiersDetected",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isSuccessful": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSuccessful",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.start-actor-run",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-actor-kenkyusha under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "AcademicDiscipline": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "discipline",
+          "cardinality": "ONE",
+          "displayName": "discipline",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ResearchFrontier.frontier-belongs-to-discipline.AcademicDiscipline",
+          "objectTypeApiName": "ResearchFrontier",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "AcademicDiscipline",
+        "datasources": [],
+        "description": "A public academic discipline tracked by actor-kenkyusha for frontier detection.",
+        "displayName": "Academic Discipline",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "activeFrontierCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ActiveFrontierCount",
+            "rid": "ri.AcademicDiscipline.activeFrontierCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.AcademicDiscipline.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "disciplineCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisciplineCode",
+            "rid": "ri.AcademicDiscipline.disciplineCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "disciplineName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisciplineName",
+            "rid": "ri.AcademicDiscipline.disciplineName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.AcademicDiscipline.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.AcademicDiscipline.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.AcademicDiscipline.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.AcademicDiscipline.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isMonitored": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsMonitored",
+            "rid": "ri.AcademicDiscipline.isMonitored",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastScanTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastScanTimestamp",
+            "rid": "ri.AcademicDiscipline.lastScanTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.AcademicDiscipline.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.AcademicDiscipline.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.AcademicDiscipline",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ActorRun": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "detectedFrontiers",
+          "cardinality": "MANY",
+          "displayName": "detectedFrontiers",
+          "linkTypeRid": "ri.ActorRun.run-detected-frontier.ResearchFrontier",
+          "objectTypeApiName": "ResearchFrontier",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "trigger",
+          "cardinality": "ONE",
+          "displayName": "trigger",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MeshTrigger.trigger-initiated-run.ActorRun",
+          "objectTypeApiName": "MeshTrigger",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ActorRun",
+        "datasources": [],
+        "description": "A single execution of the actor-kenkyusha mesh workflow, triggered by a KSE topic event.",
+        "displayName": "Actor Run",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "completedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedTimestamp",
+            "rid": "ri.ActorRun.completedTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ActorRun.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ActorRun.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ActorRun.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ActorRun.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "frontiersDetected": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FrontiersDetected",
+            "rid": "ri.ActorRun.frontiersDetected",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ActorRun.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isSuccessful": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSuccessful",
+            "rid": "ri.ActorRun.isSuccessful",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.ActorRun.runId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedTimestamp",
+            "rid": "ri.ActorRun.startedTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ActorRun.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ActorRun.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ActorRun",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CitationEvidence": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "evidenceItems",
+          "cardinality": "MANY",
+          "displayName": "evidenceItems",
+          "linkTypeRid": "ri.CitationEvidence.evidence-supports-hypothesis.Hypothesis",
+          "objectTypeApiName": "Hypothesis",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CitationEvidence",
+        "datasources": [],
+        "description": "A citation-grounded evidence item gathered by actor-kenkyusha to support or refute a hypothesis.",
+        "displayName": "Citation Evidence",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CitationEvidence.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CitationEvidence.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CitationEvidence.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CitationEvidence.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CitationEvidence.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPeerReviewed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPeerReviewed",
+            "rid": "ri.CitationEvidence.isPeerReviewed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relevanceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RelevanceScore",
+            "rid": "ri.CitationEvidence.relevanceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "retrievalTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RetrievalTimestamp",
+            "rid": "ri.CitationEvidence.retrievalTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceDoi": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceDoi",
+            "rid": "ri.CitationEvidence.sourceDoi",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceTitle",
+            "rid": "ri.CitationEvidence.sourceTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CitationEvidence.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CitationEvidence.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CitationEvidence",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Hypothesis": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "hypotheses",
+          "cardinality": "MANY",
+          "displayName": "hypotheses",
+          "linkTypeRid": "ri.Hypothesis.hypothesis-proposed-for-frontier.ResearchFrontier",
+          "objectTypeApiName": "ResearchFrontier",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "hypothesis",
+          "cardinality": "ONE",
+          "displayName": "hypothesis",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CitationEvidence.evidence-supports-hypothesis.Hypothesis",
+          "objectTypeApiName": "CitationEvidence",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Hypothesis",
+        "datasources": [],
+        "description": "A proposed hypothesis generated by actor-kenkyusha in response to a detected research frontier.",
+        "displayName": "Hypothesis",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Hypothesis.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Hypothesis.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Hypothesis.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evidenceCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EvidenceCount",
+            "rid": "ri.Hypothesis.evidenceCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Hypothesis.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Hypothesis.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hypothesisStatement": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HypothesisStatement",
+            "rid": "ri.Hypothesis.hypothesisStatement",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isFalsifiable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFalsifiable",
+            "rid": "ri.Hypothesis.isFalsifiable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProposedTimestamp",
+            "rid": "ri.Hypothesis.proposedTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.Hypothesis.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Hypothesis.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Hypothesis.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Hypothesis",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "MeshTrigger": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "initiatedRuns",
+          "cardinality": "MANY",
+          "displayName": "initiatedRuns",
+          "linkTypeRid": "ri.MeshTrigger.trigger-initiated-run.ActorRun",
+          "objectTypeApiName": "ActorRun",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "MeshTrigger",
+        "datasources": [],
+        "description": "A KSE topic event that triggers execution of the actor-kenkyusha mesh component.",
+        "displayName": "Mesh Trigger",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.MeshTrigger.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.MeshTrigger.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.MeshTrigger.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.MeshTrigger.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.MeshTrigger.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isProcessed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsProcessed",
+            "rid": "ri.MeshTrigger.isProcessed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "payloadSizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PayloadSizeBytes",
+            "rid": "ri.MeshTrigger.payloadSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "topic": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Topic",
+            "rid": "ri.MeshTrigger.topic",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "triggerTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TriggerTimestamp",
+            "rid": "ri.MeshTrigger.triggerTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.MeshTrigger.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.MeshTrigger.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "zoneTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ZoneTier",
+            "rid": "ri.MeshTrigger.zoneTier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.MeshTrigger",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ResearchFrontier": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "frontiers",
+          "cardinality": "MANY",
+          "displayName": "frontiers",
+          "linkTypeRid": "ri.ResearchFrontier.frontier-belongs-to-discipline.AcademicDiscipline",
+          "objectTypeApiName": "AcademicDiscipline",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "frontier",
+          "cardinality": "ONE",
+          "displayName": "frontier",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Hypothesis.hypothesis-proposed-for-frontier.ResearchFrontier",
+          "objectTypeApiName": "Hypothesis",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "run",
+          "cardinality": "ONE",
+          "displayName": "run",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ActorRun.run-detected-frontier.ResearchFrontier",
+          "objectTypeApiName": "ActorRun",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ResearchFrontier",
+        "datasources": [],
+        "description": "A detected frontier of active inquiry within a public academic discipline, identified by actor-kenkyusha's mesh workflow.",
+        "displayName": "Research Frontier",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "confidenceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceScore",
+            "rid": "ri.ResearchFrontier.confidenceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ResearchFrontier.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "detectionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DetectionTimestamp",
+            "rid": "ri.ResearchFrontier.detectionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "disciplineName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisciplineName",
+            "rid": "ri.ResearchFrontier.disciplineName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ResearchFrontier.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ResearchFrontier.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ResearchFrontier.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "frontierLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FrontierLabel",
+            "rid": "ri.ResearchFrontier.frontierLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ResearchFrontier.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.ResearchFrontier.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ResearchFrontier.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ResearchFrontier.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ResearchFrontier",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiActorKenkyusha",
+    "description": "Ontology for actor-kenkyusha's research-knowledge workflow: detecting research frontiers, proposing hypotheses, and gathering citation-grounded evidence across public academic disciplines.",
+    "displayName": "Kenkyusha Research Frontier Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-actor-kenkyusha-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

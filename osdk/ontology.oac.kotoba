@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-actor-kenkyusha
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kenkyusharesearchfrontier.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-actor-kenkyusha")
+  (:iri-base "https://itonami.cloud/ns/kenkyusha-research-frontier#")
+
+  (class :kenkyusha-research-frontier/ResearchFrontier
+    (:extends [:kotoba/Resource])
+    (:implements [:kenkyusha-research-frontier/DomainGovernedArtifact])
+    (:primary-key :kenkyusha-research-frontier/entityId)
+    (:required [:kenkyusha-research-frontier/entityId :kenkyusha-research-frontier/disciplineName :kenkyusha-research-frontier/frontierLabel :kenkyusha-research-frontier/detectionTimestamp :kenkyusha-research-frontier/confidenceScore :kenkyusha-research-frontier/isActive])
+    (:invariant "confidenceScore >= 0.0 && confidenceScore <= 1.0 && disciplineName is non-empty")
+    (:meaning "Enforces that a ResearchFrontier is always associated with exactly one AcademicDiscipline and that confidenceScore remains within [0.0, 1.0]"))
+
+  (class :kenkyusha-research-frontier/Hypothesis
+    (:extends [:kotoba/Resource])
+    (:implements [:kenkyusha-research-frontier/DomainGovernedArtifact])
+    (:primary-key :kenkyusha-research-frontier/entityId)
+    (:required [:kenkyusha-research-frontier/entityId :kenkyusha-research-frontier/hypothesisStatement :kenkyusha-research-frontier/proposedTimestamp :kenkyusha-research-frontier/status :kenkyusha-research-frontier/evidenceCount :kenkyusha-research-frontier/isFalsifiable])
+    (:invariant "isFalsifiable == true when status in {proposed, under-investigation}")
+    (:meaning "Guarantees that every proposed Hypothesis is marked as falsifiable before entering the under-investigation state."))
+
+  (class :kenkyusha-research-frontier/CitationEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:kenkyusha-research-frontier/DomainGovernedArtifact])
+    (:primary-key :kenkyusha-research-frontier/entityId)
+    (:required [:kenkyusha-research-frontier/entityId :kenkyusha-research-frontier/sourceDoi :kenkyusha-research-frontier/sourceTitle :kenkyusha-research-frontier/retrievalTimestamp :kenkyusha-research-frontier/relevanceScore :kenkyusha-research-frontier/isPeerReviewed])
+    (:invariant "relevanceScore >= 0.0 && relevanceScore <= 1.0 && sourceDoi is non-empty")
+    (:meaning "Ensures that CitationEvidence relevanceScore is bounded and that peer-reviewed sources are flagged accurately."))
+
+  (class :kenkyusha-research-frontier/AcademicDiscipline
+    (:extends [:kotoba/Resource])
+    (:implements [:kenkyusha-research-frontier/DomainGovernedArtifact])
+    (:primary-key :kenkyusha-research-frontier/entityId)
+    (:required [:kenkyusha-research-frontier/entityId :kenkyusha-research-frontier/disciplineName :kenkyusha-research-frontier/disciplineCode :kenkyusha-research-frontier/activeFrontierCount :kenkyusha-research-frontier/lastScanTimestamp :kenkyusha-research-frontier/isMonitored])
+    (:invariant "completedTimestamp == null || (completedTimestamp >= startedTimestamp && isSuccessful != null)")
+    (:meaning "Enforces the temporal ordering of ActorRun lifecycle: startedTimestamp must precede completedTimestamp, and isSuccessful can only be set whe"))
+
+  (class :kenkyusha-research-frontier/ActorRun
+    (:extends [:kotoba/Resource])
+    (:implements [:kenkyusha-research-frontier/DomainGovernedArtifact])
+    (:primary-key :kenkyusha-research-frontier/entityId)
+    (:required [:kenkyusha-research-frontier/entityId :kenkyusha-research-frontier/runId :kenkyusha-research-frontier/startedTimestamp :kenkyusha-research-frontier/completedTimestamp :kenkyusha-research-frontier/frontiersDetected :kenkyusha-research-frontier/isSuccessful])
+    (:invariant "isProcessed transitions false→true exactly once && zoneTier in {edge, core, zone}")
+    (:meaning "Guarantees that a MeshTrigger is processed at most once and that zoneTier matches the deployment placement configuration."))
+
+  (class :kenkyusha-research-frontier/MeshTrigger
+    (:extends [:kotoba/Resource])
+    (:implements [:kenkyusha-research-frontier/DomainGovernedArtifact])
+    (:primary-key :kenkyusha-research-frontier/entityId)
+    (:required [:kenkyusha-research-frontier/entityId :kenkyusha-research-frontier/topic :kenkyusha-research-frontier/triggerTimestamp :kenkyusha-research-frontier/payloadSizeBytes :kenkyusha-research-frontier/isProcessed :kenkyusha-research-frontier/zoneTier])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A KSE topic event that triggers execution of the actor-kenkyusha mesh component."))
+
+  (relation :kenkyusha-research-frontier/frontierBelongsToDiscipline
+    (:from :kenkyusha-research-frontier/ResearchFrontier)
+    (:to :kenkyusha-research-frontier/AcademicDiscipline)
+    (:foreign-key :kenkyusha-research-frontier/entityId))
+
+  (relation :kenkyusha-research-frontier/hypothesisProposedForFrontier
+    (:from :kenkyusha-research-frontier/Hypothesis)
+    (:to :kenkyusha-research-frontier/ResearchFrontier)
+    (:foreign-key :kenkyusha-research-frontier/entityId))
+
+  (relation :kenkyusha-research-frontier/evidenceSupportsHypothesis
+    (:from :kenkyusha-research-frontier/CitationEvidence)
+    (:to :kenkyusha-research-frontier/Hypothesis)
+    (:foreign-key :kenkyusha-research-frontier/entityId))
+
+  (relation :kenkyusha-research-frontier/runDetectedFrontier
+    (:from :kenkyusha-research-frontier/ActorRun)
+    (:to :kenkyusha-research-frontier/ResearchFrontier)
+    (:foreign-key :kenkyusha-research-frontier/entityId))
+
+  (relation :kenkyusha-research-frontier/triggerInitiatedRun
+    (:from :kenkyusha-research-frontier/MeshTrigger)
+    (:to :kenkyusha-research-frontier/ActorRun)
+    (:foreign-key :kenkyusha-research-frontier/entityId))
+
+  (action :kenkyusha-research-frontier/detect-research-frontier
+    (:target :kenkyusha-research-frontier/ResearchFrontier)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new ResearchFrontier record when the actor-kenkyusha mesh workflow identifies an active frontier within a discipline."))
+
+  (action :kenkyusha-research-frontier/propose-hypothesis
+    (:target :kenkyusha-research-frontier/Hypothesis)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new Hypothesis record proposing a falsifiable hypothesis in response to a detected research frontier."))
+
+  (action :kenkyusha-research-frontier/gather-citation-evidence
+    (:target :kenkyusha-research-frontier/CitationEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new CitationEvidence record by retrieving a citation-grounded source relevant to a hypothesis."))
+
+  (action :kenkyusha-research-frontier/start-actor-run
+    (:target :kenkyusha-research-frontier/ActorRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new ActorRun record when a KSE mesh trigger initiates execution of the kenkyusha workflow."))
+
+  (action :kenkyusha-research-frontier/complete-actor-run
+    (:target :kenkyusha-research-frontier/ActorRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an ActorRun as completed by setting the completedTimestamp and isSuccessful flag."))
+
+  (action :kenkyusha-research-frontier/register-academic-discipline
+    (:target :kenkyusha-research-frontier/AcademicDiscipline)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new AcademicDiscipline record to begin monitoring a discipline for research frontiers."))
+
+)
