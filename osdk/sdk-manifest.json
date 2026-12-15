@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-actor-kenkyusha-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiActorKenkyusha",
+  "ontologySha256": "a397b9f41b67498094ae5ceec7eb2db773178f46c1376ead7ce4084d9744c2a5",
+  "ontologyMetadataSha256": "6cde7999386d4ac0c9e763a72326d67ba42d42c1a637de2f507e4227ca216f76",
+  "sdkTreeSha256": "6cd178d8feba839bbd6b86ac19306397f418016807237ec5d20ea146d406f4da",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f7b42a836df3763b6fed1c40dea704d3af744c4d8c46fbedb1492c192855fd89"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "faa4b2c06452819806f2151de3306e9cb26e826fe8fb9f54f5dc78ef4b21dfeb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0fbb98f5c834cf11ed8425cf9f04f53fdcd47130aee05ce5de95089777a8270d"
+    },
+    {
+      "path": "sdk/ontology/actions/completeActorRun.ts",
+      "sha256": "5d4b55a677a56d019d718377fb751c8ff6be29d3520dac7ac5f622476c52154b"
+    },
+    {
+      "path": "sdk/ontology/actions/detectResearchFrontier.ts",
+      "sha256": "2aaa444376741b27fade56da09f90ad91e1ea893db6a16e0fb60bce0077d61e7"
+    },
+    {
+      "path": "sdk/ontology/actions/gatherCitationEvidence.ts",
+      "sha256": "608aa3487c50257521215d93f59945eb9d524ed2b73f52e673e6ac557ff3cdfb"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeHypothesis.ts",
+      "sha256": "030ed9c9772beddd083ed39764fb30050b46aebe184c5bb5d74b531e26e8d3b6"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAcademicDiscipline.ts",
+      "sha256": "28b81636608b039f00b40082de434dc8bdefcc5a83bf073c859eb720a1994ac4"
+    },
+    {
+      "path": "sdk/ontology/actions/startActorRun.ts",
+      "sha256": "6bc15dd784e3533f3dab445eb87066606fd4e95d4ac15d5ef2ac23224e002e06"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6a271ce723b6a9a5ab74d24e5844dd108fd04aecb7e0b5cade573e03b911512a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "70db4e874a98c5ac4eeaa7d4856b0835f4d65a45d571c207ffefbb85b3ea5e67"
+    },
+    {
+      "path": "sdk/ontology/objects/AcademicDiscipline.ts",
+      "sha256": "4034ac070b9b1b6fe549228ac056d643eee722b76cd77c8266b0e6342c020287"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorRun.ts",
+      "sha256": "b4219513d4922bd8b23d77068b1b129c65d6b1722e0acde176f67cc8b5796878"
+    },
+    {
+      "path": "sdk/ontology/objects/CitationEvidence.ts",
+      "sha256": "f4a93fa031e39eb4bc1a461bbe673821f9168bfe7feeacebcb3a82cfa34bda43"
+    },
+    {
+      "path": "sdk/ontology/objects/Hypothesis.ts",
+      "sha256": "a21d2f3e5d61fdd03e9e28d8142d7a1e8e6204c8e2e50238f6fbd8d2019c2edc"
+    },
+    {
+      "path": "sdk/ontology/objects/MeshTrigger.ts",
+      "sha256": "352cec9e2eab7d050869c24291800e2b41e2a041e7f031a1bc172cf83e724aad"
+    },
+    {
+      "path": "sdk/ontology/objects/ResearchFrontier.ts",
+      "sha256": "c86d13188182745bb957ff25d08b5f7accf0187f8b937ff2debc47596a39bf44"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
