@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace detectResearchFrontier {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     confidenceScore: {
       displayName: 'ConfidenceScore';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     createdAt: {
@@ -23,16 +29,16 @@ export namespace detectResearchFrontier {
       nullable: false;
       type: 'timestamp';
     };
-    detectionTimestamp: {
-      displayName: 'DetectionTimestamp';
+    detectedAt: {
+      displayName: 'DetectedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    disciplineName: {
-      displayName: 'DisciplineName';
+    disciplineScope: {
+      displayName: 'DisciplineScope';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     egressPermitted: {
@@ -53,8 +59,8 @@ export namespace detectResearchFrontier {
       nullable: false;
       type: 'string';
     };
-    frontierLabel: {
-      displayName: 'FrontierLabel';
+    frontierTitle: {
+      displayName: 'FrontierTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,11 +71,17 @@ export namespace detectResearchFrontier {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +98,18 @@ export namespace detectResearchFrontier {
   };
 
   /**
-   * Creates a new ResearchFrontier record when the actor-kenkyusha mesh workflow identifies an active frontier within a discipline.
+   * Identifies and records a new emerging research frontier from citation and publication signals.
    */
   export interface Params {
-    readonly confidenceScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly detectionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly detectedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly disciplineName: ActionParam.PrimitiveType<'string'>;
+    readonly disciplineScope?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +117,13 @@ export namespace detectResearchFrontier {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly frontierLabel: ActionParam.PrimitiveType<'string'>;
+    readonly frontierTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace detectResearchFrontier {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new ResearchFrontier record when the actor-kenkyusha mesh workflow identifies an active frontier within a discipline.
+     * Identifies and records a new emerging research frontier from citation and publication signals.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: detectResearchFrontier.Params,
@@ -132,29 +148,31 @@ export namespace detectResearchFrontier {
 }
 
 /**
- * Creates a new ResearchFrontier record when the actor-kenkyusha mesh workflow identifies an active frontier within a discipline.
+ * Identifies and records a new emerging research frontier from citation and publication signals.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [confidenceScore]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} detectionTimestamp
- * @param {ActionParam.PrimitiveType<"string">} disciplineName
+ * @param {ActionParam.PrimitiveType<"timestamp">} detectedAt
+ * @param {ActionParam.PrimitiveType<"string">} [disciplineScope]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} frontierLabel
+ * @param {ActionParam.PrimitiveType<"string">} frontierTitle
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface detectResearchFrontier extends ActionDefinition<detectResearchFrontier.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'detectResearchFrontier';
-    description: 'Creates a new ResearchFrontier record when the actor-kenkyusha mesh workflow identifies an active frontier within a discipline.';
+    description: 'Identifies and records a new emerging research frontier from citation and publication signals.';
     displayName: 'Detect Research Frontier';
     modifiedEntities: {
       ResearchFrontier: {

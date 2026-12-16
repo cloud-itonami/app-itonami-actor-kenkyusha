@@ -17,30 +17,44 @@ import type {
 
 export namespace MeshTrigger {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dispatchedFlag'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isProcessed'
-    | 'payloadSizeBytes'
-    | 'topic'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'repositoryAnchorId'
+    | 'topicPath'
     | 'triggerTimestamp'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'zoneTier';
+    | 'validationDigest';
 
   export interface Links {
-    readonly initiatedRuns: ActorRun.ObjectSet;
+    readonly triggerRecords: ActorRun.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DispatchedFlag'
+     */
+    readonly dispatchedFlag: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +82,27 @@ export namespace MeshTrigger {
     /**
      *   property status: active
      *
-     *   display name: 'IsProcessed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isProcessed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadSizeBytes'
+     *   display name: 'PayloadDigest'
      */
-    readonly payloadSizeBytes: $PropType['integer'] | undefined;
+    readonly payloadDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Topic'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly topic: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TopicPath'
+     */
+    readonly topicPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +121,6 @@ export namespace MeshTrigger {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ZoneTier'
-     */
-    readonly zoneTier: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface MeshTrigger extends $ObjectTypeDefinition {
     strictProps: MeshTrigger.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeshTrigger';
-    description: 'A KSE topic event that triggers execution of the actor-kenkyusha mesh component.';
+    description: 'A KOTOBA Mesh trigger event that initiates or routes work to the kenkyusha actor on the KSE.';
     displayName: 'Mesh Trigger';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface MeshTrigger extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      initiatedRuns: $ObjectMetadata.Link<ActorRun, true>;
+      triggerRecords: $ObjectMetadata.Link<ActorRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,21 @@ export interface MeshTrigger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DispatchedFlag'
+       */
+      dispatchedFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +217,27 @@ export interface MeshTrigger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsProcessed'
+       *   display name: 'OntologyVerificationState'
        */
-      isProcessed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadSizeBytes'
+       *   display name: 'PayloadDigest'
        */
-      payloadSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Topic'
+       *   display name: 'RepositoryAnchorId'
        */
-      topic: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TopicPath'
+       */
+      topicPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +256,6 @@ export interface MeshTrigger extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ZoneTier'
-       */
-      zoneTier: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.MeshTrigger';
     status: 'ACTIVE';

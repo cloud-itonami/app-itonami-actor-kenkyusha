@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-actor-kenkyusha" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-actor-kenkyusha-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.kenkyusharesearchfrontier" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.actorkenkyusharesearchfrontier" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiActorKenkyusha" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Kenkyusha Research Frontier Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for actor-kenkyusha's research-knowledge workflow: detecting research frontiers, proposing hypotheses, and gathering citation-grounded evidence across public academic disciplines." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/kenkyusha-research-frontier-osdk/1" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for the actor-kenkyusha research-frontier knowledge actor that detects emerging academic frontiers, proposes hypotheses, and gathers citation-grounded evidence across public discipli" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "actorKenkyushaResearchFrontierToRepositoryAnchor",
+    "fromObject": "AcademicDiscipline",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "actorKenkyushaResearchFrontierToCanonicalParent",
+    "fromObject": "AcademicDiscipline",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
+export const SDK_PACKAGE_NAME = "@itonami/actor-kenkyusha-research-frontier-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,14 +39,22 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
+  "AcademicDiscipline": "entityId",
+  "ActorRun": "entityId",
   "ResearchFrontier": "entityId",
   "Hypothesis": "entityId",
   "CitationEvidence": "entityId",
-  "AcademicDiscipline": "entityId",
-  "ActorRun": "entityId",
   "MeshTrigger": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
+  "register-academic-discipline": {
+    "objectType": "AcademicDiscipline",
+    "primaryKey": "entityId"
+  },
+  "start-actor-run": {
+    "objectType": "ActorRun",
+    "primaryKey": "entityId"
+  },
   "detect-research-frontier": {
     "objectType": "ResearchFrontier",
     "primaryKey": "entityId"
@@ -37,16 +67,8 @@ export const ACTION_BINDINGS = {
     "objectType": "CitationEvidence",
     "primaryKey": "entityId"
   },
-  "start-actor-run": {
-    "objectType": "ActorRun",
-    "primaryKey": "entityId"
-  },
   "complete-actor-run": {
     "objectType": "ActorRun",
-    "primaryKey": "entityId"
-  },
-  "register-academic-discipline": {
-    "objectType": "AcademicDiscipline",
     "primaryKey": "entityId"
   }
 } as const;

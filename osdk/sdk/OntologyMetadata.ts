@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/kenkyusha-research-frontier-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/actor-kenkyusha-research-frontier-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-actor-kenkyusha-v1';
 /**

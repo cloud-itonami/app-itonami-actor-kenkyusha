@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace gatherCitationEvidence {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    citationCount: {
+      displayName: 'CitationCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +53,11 @@ export namespace gatherCitationEvidence {
       nullable: false;
       type: 'string';
     };
-    isPeerReviewed: {
-      displayName: 'IsPeerReviewed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     relevanceScore: {
       displayName: 'RelevanceScore';
@@ -53,20 +65,20 @@ export namespace gatherCitationEvidence {
       nullable: true;
       type: 'double';
     };
-    retrievalTimestamp: {
-      displayName: 'RetrievalTimestamp';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    retrievedAt: {
+      displayName: 'RetrievedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
     sourceDoi: {
       displayName: 'SourceDoi';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sourceTitle: {
-      displayName: 'SourceTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +98,13 @@ export namespace gatherCitationEvidence {
   };
 
   /**
-   * Creates a new CitationEvidence record by retrieving a citation-grounded source relevant to a hypothesis.
+   * Retrieves and records citation-grounded evidence supporting or challenging a hypothesis.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly citationCount: ActionParam.PrimitiveType<'integer'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +115,15 @@ export namespace gatherCitationEvidence {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPeerReviewed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly relevanceScore?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly retrievalTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly retrievedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly sourceDoi: ActionParam.PrimitiveType<'string'>;
-
-    readonly sourceTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace gatherCitationEvidence {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new CitationEvidence record by retrieving a citation-grounded source relevant to a hypothesis.
+     * Retrieves and records citation-grounded evidence supporting or challenging a hypothesis.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: gatherCitationEvidence.Params,
@@ -132,29 +148,31 @@ export namespace gatherCitationEvidence {
 }
 
 /**
- * Creates a new CitationEvidence record by retrieving a citation-grounded source relevant to a hypothesis.
+ * Retrieves and records citation-grounded evidence supporting or challenging a hypothesis.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} citationCount
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPeerReviewed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} [relevanceScore]
- * @param {ActionParam.PrimitiveType<"timestamp">} retrievalTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} retrievedAt
  * @param {ActionParam.PrimitiveType<"string">} sourceDoi
- * @param {ActionParam.PrimitiveType<"string">} sourceTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface gatherCitationEvidence extends ActionDefinition<gatherCitationEvidence.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'gatherCitationEvidence';
-    description: 'Creates a new CitationEvidence record by retrieving a citation-grounded source relevant to a hypothesis.';
+    description: 'Retrieves and records citation-grounded evidence supporting or challenging a hypothesis.';
     displayName: 'Gather Citation Evidence';
     modifiedEntities: {
       CitationEvidence: {

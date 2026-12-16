@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ResearchFrontier } from './ResearchFrontier.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,7 +19,8 @@ import type {
 
 export namespace AcademicDiscipline {
   export type PropertyKeys =
-    | 'activeFrontierCount'
+    | 'activeFlag'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'disciplineCode'
     | 'disciplineName'
@@ -25,22 +28,31 @@ export namespace AcademicDiscipline {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMonitored'
-    | 'lastScanTimestamp'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly discipline: $SingleLinkAccessor<ResearchFrontier>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly disciplineRecord: $SingleLinkAccessor<ResearchFrontier>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveFrontierCount'
+     *   display name: 'ActiveFlag'
      */
-    readonly activeFrontierCount: $PropType['integer'] | undefined;
+    readonly activeFlag: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +98,21 @@ export namespace AcademicDiscipline {
     /**
      *   property status: active
      *
-     *   display name: 'IsMonitored'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isMonitored: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastScanTimestamp'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly lastScanTimestamp: $PropType['timestamp'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +155,7 @@ export interface AcademicDiscipline extends $ObjectTypeDefinition {
     strictProps: AcademicDiscipline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AcademicDiscipline';
-    description: 'A public academic discipline tracked by actor-kenkyusha for frontier detection.';
+    description: 'A registered public academic discipline tracked by the kenkyusha actor for frontier detection and hypothesis grounding.';
     displayName: 'Academic Discipline';
     icon: {
       type: 'blueprint';
@@ -146,13 +164,15 @@ export interface AcademicDiscipline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      discipline: $ObjectMetadata.Link<ResearchFrontier, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      disciplineRecord: $ObjectMetadata.Link<ResearchFrontier, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +181,15 @@ export interface AcademicDiscipline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveFrontierCount'
+       *   display name: 'ActiveFlag'
        */
-      activeFrontierCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      activeFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +235,21 @@ export interface AcademicDiscipline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMonitored'
+       *   display name: 'OntologyVerificationState'
        */
-      isMonitored: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastScanTimestamp'
+       *   display name: 'RegistrationTimestamp'
        */
-      lastScanTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

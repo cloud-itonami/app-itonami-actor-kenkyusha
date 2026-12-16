@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerAcademicDiscipline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeFrontierCount: {
-      displayName: 'ActiveFrontierCount';
+    activeFlag: {
+      displayName: 'ActiveFlag';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,17 +65,23 @@ export namespace registerAcademicDiscipline {
       nullable: false;
       type: 'string';
     };
-    isMonitored: {
-      displayName: 'IsMonitored';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    lastScanTimestamp: {
-      displayName: 'LastScanTimestamp';
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,12 @@ export namespace registerAcademicDiscipline {
   };
 
   /**
-   * Creates a new AcademicDiscipline record to begin monitoring a discipline for research frontiers.
+   * Registers a new academic discipline for frontier scanning by the kenkyusha actor.
    */
   export interface Params {
-    readonly activeFrontierCount: ActionParam.PrimitiveType<'integer'>;
+    readonly activeFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +119,11 @@ export namespace registerAcademicDiscipline {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMonitored?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastScanTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace registerAcademicDiscipline {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new AcademicDiscipline record to begin monitoring a discipline for research frontiers.
+     * Registers a new academic discipline for frontier scanning by the kenkyusha actor.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerAcademicDiscipline.Params,
@@ -132,13 +148,14 @@ export namespace registerAcademicDiscipline {
 }
 
 /**
- * Creates a new AcademicDiscipline record to begin monitoring a discipline for research frontiers.
+ * Registers a new academic discipline for frontier scanning by the kenkyusha actor.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} activeFrontierCount
+ * @param {ActionParam.PrimitiveType<"boolean">} [activeFlag]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} disciplineCode
  * @param {ActionParam.PrimitiveType<"string">} disciplineName
@@ -146,15 +163,16 @@ export namespace registerAcademicDiscipline {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isMonitored]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastScanTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerAcademicDiscipline extends ActionDefinition<registerAcademicDiscipline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerAcademicDiscipline';
-    description: 'Creates a new AcademicDiscipline record to begin monitoring a discipline for research frontiers.';
+    description: 'Registers a new academic discipline for frontier scanning by the kenkyusha actor.';
     displayName: 'Register Academic Discipline';
     modifiedEntities: {
       AcademicDiscipline: {
