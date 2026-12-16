@@ -19,26 +19,34 @@ import type {
 
 export namespace ResearchFrontier {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
-    | 'detectionTimestamp'
-    | 'disciplineName'
+    | 'detectedAt'
+    | 'disciplineScope'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frontierLabel'
+    | 'frontierTitle'
     | 'governanceStatus'
-    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly frontier: $SingleLinkAccessor<Hypothesis>;
-    readonly frontiers: AcademicDiscipline.ObjectSet;
-    readonly run: $SingleLinkAccessor<ActorRun>;
+    readonly frontierRecord: $SingleLinkAccessor<Hypothesis>;
+    readonly frontierRecordRef4: $SingleLinkAccessor<ActorRun>;
+    readonly frontierRecords: AcademicDiscipline.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +62,15 @@ export namespace ResearchFrontier {
     /**
      *   property status: active
      *
-     *   display name: 'DetectionTimestamp'
+     *   display name: 'DetectedAt'
      */
-    readonly detectionTimestamp: $PropType['timestamp'] | undefined;
+    readonly detectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DisciplineName'
+     *   display name: 'DisciplineScope'
      */
-    readonly disciplineName: $PropType['string'] | undefined;
+    readonly disciplineScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,9 +92,9 @@ export namespace ResearchFrontier {
     /**
      *   property status: active
      *
-     *   display name: 'FrontierLabel'
+     *   display name: 'FrontierTitle'
      */
-    readonly frontierLabel: $PropType['string'] | undefined;
+    readonly frontierTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +104,15 @@ export namespace ResearchFrontier {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +155,7 @@ export interface ResearchFrontier extends $ObjectTypeDefinition {
     strictProps: ResearchFrontier.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResearchFrontier';
-    description: "A detected frontier of active inquiry within a public academic discipline, identified by actor-kenkyusha's mesh workflow.";
+    description: 'A detected emerging research frontier identified by the kenkyusha actor across academic disciplines.';
     displayName: 'Research Frontier';
     icon: {
       type: 'blueprint';
@@ -150,20 +164,26 @@ export interface ResearchFrontier extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      frontier: $ObjectMetadata.Link<Hypothesis, false>;
-      frontiers: $ObjectMetadata.Link<AcademicDiscipline, true>;
-      run: $ObjectMetadata.Link<ActorRun, false>;
+      frontierRecord: $ObjectMetadata.Link<Hypothesis, false>;
+      frontierRecordRef4: $ObjectMetadata.Link<ActorRun, false>;
+      frontierRecords: $ObjectMetadata.Link<AcademicDiscipline, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +199,15 @@ export interface ResearchFrontier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DetectionTimestamp'
+       *   display name: 'DetectedAt'
        */
-      detectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DisciplineName'
+       *   display name: 'DisciplineScope'
        */
-      disciplineName: $PropertyDef<'string', 'nullable', 'single'>;
+      disciplineScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +229,9 @@ export interface ResearchFrontier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrontierLabel'
+       *   display name: 'FrontierTitle'
        */
-      frontierLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      frontierTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +241,15 @@ export interface ResearchFrontier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

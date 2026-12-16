@@ -17,24 +17,38 @@ import type {
 
 export namespace CitationEvidence {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'citationCount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPeerReviewed'
+    | 'ontologyVerificationState'
     | 'relevanceScore'
-    | 'retrievalTimestamp'
+    | 'repositoryAnchorId'
+    | 'retrievedAt'
     | 'sourceDoi'
-    | 'sourceTitle'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evidenceItems: Hypothesis.ObjectSet;
+    readonly evidenceRecords: Hypothesis.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CitationCount'
+     */
+    readonly citationCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +82,9 @@ export namespace CitationEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'IsPeerReviewed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPeerReviewed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +94,21 @@ export namespace CitationEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'RetrievalTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly retrievalTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RetrievedAt'
+     */
+    readonly retrievedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SourceDoi'
      */
     readonly sourceDoi: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SourceTitle'
-     */
-    readonly sourceTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface CitationEvidence extends $ObjectTypeDefinition {
     strictProps: CitationEvidence.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CitationEvidence';
-    description: 'A citation-grounded evidence item gathered by actor-kenkyusha to support or refute a hypothesis.';
+    description: 'A citation-grounded evidence item gathered by the actor to support or challenge a hypothesis.';
     displayName: 'Citation Evidence';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,30 @@ export interface CitationEvidence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evidenceItems: $ObjectMetadata.Link<Hypothesis, true>;
+      evidenceRecords: $ObjectMetadata.Link<Hypothesis, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CitationCount'
+       */
+      citationCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +217,9 @@ export interface CitationEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPeerReviewed'
+       *   display name: 'OntologyVerificationState'
        */
-      isPeerReviewed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +229,21 @@ export interface CitationEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RetrievalTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      retrievalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RetrievedAt'
+       */
+      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SourceDoi'
        */
       sourceDoi: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SourceTitle'
-       */
-      sourceTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

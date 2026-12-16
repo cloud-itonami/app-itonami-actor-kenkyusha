@@ -18,31 +18,38 @@ import type {
 
 export namespace ActorRun {
   export type PropertyKeys =
-    | 'completedTimestamp'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frontiersDetected'
     | 'governanceStatus'
-    | 'isSuccessful'
-    | 'runId'
-    | 'startedTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'runStatus'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly detectedFrontiers: ResearchFrontier.ObjectSet;
-    readonly trigger: $SingleLinkAccessor<MeshTrigger>;
+    readonly runRecord: $SingleLinkAccessor<MeshTrigger>;
+    readonly runRecords: ResearchFrontier.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +77,33 @@ export namespace ActorRun {
     /**
      *   property status: active
      *
-     *   display name: 'FrontiersDetected'
-     */
-    readonly frontiersDetected: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSuccessful'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSuccessful: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedTimestamp'
+     *   display name: 'RunStatus'
      */
-    readonly startedTimestamp: $PropType['timestamp'] | undefined;
+    readonly runStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +146,7 @@ export interface ActorRun extends $ObjectTypeDefinition {
     strictProps: ActorRun.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorRun';
-    description: 'A single execution of the actor-kenkyusha mesh workflow, triggered by a KSE topic event.';
+    description: 'A single governed execution of the kenkyusha knowledge actor, tracking lifecycle from start through completion.';
     displayName: 'Actor Run';
     icon: {
       type: 'blueprint';
@@ -148,14 +155,14 @@ export interface ActorRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      detectedFrontiers: $ObjectMetadata.Link<ResearchFrontier, true>;
-      trigger: $ObjectMetadata.Link<MeshTrigger, false>;
+      runRecord: $ObjectMetadata.Link<MeshTrigger, false>;
+      runRecords: $ObjectMetadata.Link<ResearchFrontier, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +171,15 @@ export interface ActorRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      completedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +207,33 @@ export interface ActorRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrontiersDetected'
-       */
-      frontiersDetected: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSuccessful'
+       *   display name: 'OntologyVerificationState'
        */
-      isSuccessful: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RepositoryAnchorId'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedTimestamp'
+       *   display name: 'RunStatus'
        */
-      startedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      runStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

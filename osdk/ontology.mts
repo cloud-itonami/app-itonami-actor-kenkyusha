@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,132 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-actor-kenkyusha under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objResearchFrontier = defineObject({
-  apiName: "ResearchFrontier",
-  displayName: "Research Frontier",
-  pluralDisplayName: "Research Frontiers",
-  description: "A detected frontier of active inquiry within a public academic discipline, identified by actor-kenkyusha's mesh workflow.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    disciplineName: str(),
-    frontierLabel: str(),
-    detectionTimestamp: ts(),
-    confidenceScore: dbl(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objHypothesis = defineObject({
-  apiName: "Hypothesis",
-  displayName: "Hypothesis",
-  pluralDisplayName: "Hypothesises",
-  description: "A proposed hypothesis generated by actor-kenkyusha in response to a detected research frontier.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    hypothesisStatement: str(),
-    proposedTimestamp: ts(),
-    status: str(),
-    evidenceCount: int(),
-    isFalsifiable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCitationEvidence = defineObject({
-  apiName: "CitationEvidence",
-  displayName: "Citation Evidence",
-  pluralDisplayName: "Citation Evidences",
-  description: "A citation-grounded evidence item gathered by actor-kenkyusha to support or refute a hypothesis.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sourceDoi: str(),
-    sourceTitle: str(),
-    retrievalTimestamp: ts(),
-    relevanceScore: dbl(),
-    isPeerReviewed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objAcademicDiscipline = defineObject({
   apiName: "AcademicDiscipline",
   displayName: "Academic Discipline",
   pluralDisplayName: "Academic Disciplines",
-  description: "A public academic discipline tracked by actor-kenkyusha for frontier detection.",
+  description: "A registered public academic discipline tracked by the kenkyusha actor for frontier detection and hypothesis grounding.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -164,13 +136,15 @@ export const objAcademicDiscipline = defineObject({
     entityId: str(),
     disciplineName: str(),
     disciplineCode: str(),
-    activeFrontierCount: int(),
-    lastScanTimestamp: ts(),
-    isMonitored: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registrationTimestamp: ts(),
+    activeFlag: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,21 +154,100 @@ export const objActorRun = defineObject({
   apiName: "ActorRun",
   displayName: "Actor Run",
   pluralDisplayName: "Actor Runs",
-  description: "A single execution of the actor-kenkyusha mesh workflow, triggered by a KSE topic event.",
+  description: "A single governed execution of the kenkyusha knowledge actor, tracking lifecycle from start through completion.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    runId: str(),
-    startedTimestamp: ts(),
-    completedTimestamp: ts(),
-    frontiersDetected: int(),
-    isSuccessful: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    runStatus: str(),
+    startedAt: ts(),
+    completedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objResearchFrontier = defineObject({
+  apiName: "ResearchFrontier",
+  displayName: "Research Frontier",
+  pluralDisplayName: "Research Frontiers",
+  description: "A detected emerging research frontier identified by the kenkyusha actor across academic disciplines.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    frontierTitle: str(),
+    confidenceScore: dbl(),
+    detectedAt: ts(),
+    disciplineScope: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objHypothesis = defineObject({
+  apiName: "Hypothesis",
+  displayName: "Hypothesis",
+  pluralDisplayName: "Hypothesises",
+  description: "A proposed research hypothesis generated by the kenkyusha actor from a detected frontier.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    hypothesisStatement: str(),
+    proposedAt: ts(),
+    testableFlag: bool(),
+    evidenceCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCitationEvidence = defineObject({
+  apiName: "CitationEvidence",
+  displayName: "Citation Evidence",
+  pluralDisplayName: "Citation Evidences",
+  description: "A citation-grounded evidence item gathered by the actor to support or challenge a hypothesis.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sourceDoi: str(),
+    citationCount: int(),
+    retrievedAt: ts(),
+    relevanceScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,190 +257,200 @@ export const objMeshTrigger = defineObject({
   apiName: "MeshTrigger",
   displayName: "Mesh Trigger",
   pluralDisplayName: "Mesh Triggers",
-  description: "A KSE topic event that triggers execution of the actor-kenkyusha mesh component.",
+  description: "A KOTOBA Mesh trigger event that initiates or routes work to the kenkyusha actor on the KSE.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    topic: str(),
+    topicPath: str(),
     triggerTimestamp: ts(),
-    payloadSizeBytes: int(),
-    isProcessed: bool(),
-    zoneTier: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    payloadDigest: str(),
+    dispatchedFlag: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkFrontierBelongsToDiscipline = defineLink({
-  apiName: "frontierBelongsToDiscipline",
+export const linkFrontierDiscipline = defineLink({
+  apiName: "frontierDiscipline",
   one: {
     object: objResearchFrontier,
     metadata: {
-      apiName: "frontiers",
-      displayName: "frontiers",
-      pluralDisplayName: "frontiers",
+      apiName: "frontierRecords",
+      displayName: "frontierRecords",
+      pluralDisplayName: "frontierRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAcademicDiscipline,
     metadata: {
-      apiName: "discipline",
-      displayName: "discipline",
-      pluralDisplayName: "discipline",
+      apiName: "disciplineRecord",
+      displayName: "disciplineRecord",
+      pluralDisplayName: "disciplineRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkHypothesisProposedForFrontier = defineLink({
-  apiName: "hypothesisProposedForFrontier",
+export const linkHypothesisFrontier = defineLink({
+  apiName: "hypothesisFrontier",
   one: {
     object: objHypothesis,
     metadata: {
-      apiName: "hypotheses",
-      displayName: "hypotheses",
-      pluralDisplayName: "hypotheses",
+      apiName: "hypothesisRecords",
+      displayName: "hypothesisRecords",
+      pluralDisplayName: "hypothesisRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objResearchFrontier,
     metadata: {
-      apiName: "frontier",
-      displayName: "frontier",
-      pluralDisplayName: "frontier",
+      apiName: "frontierRecord",
+      displayName: "frontierRecord",
+      pluralDisplayName: "frontierRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkEvidenceSupportsHypothesis = defineLink({
-  apiName: "evidenceSupportsHypothesis",
+export const linkEvidenceHypothesis = defineLink({
+  apiName: "evidenceHypothesis",
   one: {
     object: objCitationEvidence,
     metadata: {
-      apiName: "evidenceItems",
-      displayName: "evidenceItems",
-      pluralDisplayName: "evidenceItems",
+      apiName: "evidenceRecords",
+      displayName: "evidenceRecords",
+      pluralDisplayName: "evidenceRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objHypothesis,
     metadata: {
-      apiName: "hypothesis",
-      displayName: "hypothesis",
-      pluralDisplayName: "hypothesis",
+      apiName: "hypothesisRecord",
+      displayName: "hypothesisRecord",
+      pluralDisplayName: "hypothesisRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRunDetectedFrontier = defineLink({
-  apiName: "runDetectedFrontier",
+export const linkRunFrontier = defineLink({
+  apiName: "runFrontier",
   one: {
     object: objActorRun,
     metadata: {
-      apiName: "detectedFrontiers",
-      displayName: "detectedFrontiers",
-      pluralDisplayName: "detectedFrontiers",
+      apiName: "runRecords",
+      displayName: "runRecords",
+      pluralDisplayName: "runRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objResearchFrontier,
     metadata: {
-      apiName: "run",
-      displayName: "run",
-      pluralDisplayName: "run",
+      apiName: "frontierRecordRef4",
+      displayName: "frontierRecordRef4",
+      pluralDisplayName: "frontierRecordRef4",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTriggerInitiatedRun = defineLink({
-  apiName: "triggerInitiatedRun",
+export const linkTriggerRun = defineLink({
+  apiName: "triggerRun",
   one: {
     object: objMeshTrigger,
     metadata: {
-      apiName: "initiatedRuns",
-      displayName: "initiatedRuns",
-      pluralDisplayName: "initiatedRuns",
+      apiName: "triggerRecords",
+      displayName: "triggerRecords",
+      pluralDisplayName: "triggerRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objActorRun,
     metadata: {
-      apiName: "trigger",
-      displayName: "trigger",
-      pluralDisplayName: "trigger",
+      apiName: "runRecord",
+      displayName: "runRecord",
+      pluralDisplayName: "runRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionDetectResearchFrontier = defineCreateObjectAction({
-  objectType: objResearchFrontier,
-  apiName: "detect-research-frontier",
-  displayName: "Detect Research Frontier",
-  description: "Creates a new ResearchFrontier record when the actor-kenkyusha mesh workflow identifies an active frontier within a discipline.",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "actorKenkyushaResearchFrontierToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "actorKenkyushaResearchFrontierGovernedRecords",
+      displayName: "actorKenkyushaResearchFrontierGovernedRecords",
+      pluralDisplayName: "actorKenkyushaResearchFrontierGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAcademicDiscipline,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "actorKenkyushaResearchFrontierToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "actorKenkyushaResearchFrontierDomainItems",
+      displayName: "actorKenkyushaResearchFrontierDomainItems",
+      pluralDisplayName: "actorKenkyushaResearchFrontierDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAcademicDiscipline,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterAcademicDiscipline = defineCreateObjectAction({
+  objectType: objAcademicDiscipline,
+  apiName: "register-academic-discipline",
+  displayName: "Register Academic Discipline",
+  description: "Registers a new academic discipline for frontier scanning by the kenkyusha actor.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     disciplineName: reqStr(),
-    frontierLabel: reqStr(),
-    detectionTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionProposeHypothesis = defineCreateObjectAction({
-  objectType: objHypothesis,
-  apiName: "propose-hypothesis",
-  displayName: "Propose Hypothesis",
-  description: "Creates a new Hypothesis record proposing a falsifiable hypothesis in response to a detected research frontier.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    hypothesisStatement: reqStr(),
-    proposedTimestamp: reqTs(),
-    status: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionGatherCitationEvidence = defineCreateObjectAction({
-  objectType: objCitationEvidence,
-  apiName: "gather-citation-evidence",
-  displayName: "Gather Citation Evidence",
-  description: "Creates a new CitationEvidence record by retrieving a citation-grounded source relevant to a hypothesis.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sourceDoi: reqStr(),
-    sourceTitle: reqStr(),
-    retrievalTimestamp: reqTs(),
+    disciplineCode: reqStr(),
+    registrationTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,13 +463,70 @@ export const actionStartActorRun = defineCreateObjectAction({
   objectType: objActorRun,
   apiName: "start-actor-run",
   displayName: "Start Actor Run",
-  description: "Creates a new ActorRun record when a KSE mesh trigger initiates execution of the kenkyusha workflow.",
+  description: "Initiates a new governed execution of the kenkyusha knowledge actor.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    runId: reqStr(),
-    startedTimestamp: reqTs(),
-    completedTimestamp: reqTs(),
+    runStatus: reqStr(),
+    startedAt: reqTs(),
+    completedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDetectResearchFrontier = defineCreateObjectAction({
+  objectType: objResearchFrontier,
+  apiName: "detect-research-frontier",
+  displayName: "Detect Research Frontier",
+  description: "Identifies and records a new emerging research frontier from citation and publication signals.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    frontierTitle: reqStr(),
+    confidenceScore: reqDbl(),
+    detectedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionProposeHypothesis = defineCreateObjectAction({
+  objectType: objHypothesis,
+  apiName: "propose-hypothesis",
+  displayName: "Propose Hypothesis",
+  description: "Generates and records a testable research hypothesis linked to a detected frontier.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    hypothesisStatement: reqStr(),
+    proposedAt: reqTs(),
+    testableFlag: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionGatherCitationEvidence = defineCreateObjectAction({
+  objectType: objCitationEvidence,
+  apiName: "gather-citation-evidence",
+  displayName: "Gather Citation Evidence",
+  description: "Retrieves and records citation-grounded evidence supporting or challenging a hypothesis.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sourceDoi: reqStr(),
+    citationCount: reqInt(),
+    retrievedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,32 +539,13 @@ export const actionCompleteActorRun = defineCreateObjectAction({
   objectType: objActorRun,
   apiName: "complete-actor-run",
   displayName: "Complete Actor Run",
-  description: "Marks an ActorRun as completed by setting the completedTimestamp and isSuccessful flag.",
+  description: "Marks an actor run as completed and records the final validation digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    runId: reqStr(),
-    startedTimestamp: reqTs(),
-    completedTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterAcademicDiscipline = defineCreateObjectAction({
-  objectType: objAcademicDiscipline,
-  apiName: "register-academic-discipline",
-  displayName: "Register Academic Discipline",
-  description: "Creates a new AcademicDiscipline record to begin monitoring a discipline for research frontiers.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    disciplineName: reqStr(),
-    disciplineCode: reqStr(),
-    activeFrontierCount: reqInt(),
+    runStatus: reqStr(),
+    startedAt: reqTs(),
+    completedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

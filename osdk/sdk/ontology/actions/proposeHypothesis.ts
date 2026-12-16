@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace proposeHypothesis {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,23 +59,29 @@ export namespace proposeHypothesis {
       nullable: false;
       type: 'string';
     };
-    isFalsifiable: {
-      displayName: 'IsFalsifiable';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    proposedTimestamp: {
-      displayName: 'ProposedTimestamp';
+    proposedAt: {
+      displayName: 'ProposedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    status: {
-      displayName: 'Status';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    testableFlag: {
+      displayName: 'TestableFlag';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +98,11 @@ export namespace proposeHypothesis {
   };
 
   /**
-   * Creates a new Hypothesis record proposing a falsifiable hypothesis in response to a detected research frontier.
+   * Generates and records a testable research hypothesis linked to a detected frontier.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,11 +117,13 @@ export namespace proposeHypothesis {
 
     readonly hypothesisStatement: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFalsifiable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly proposedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly testableFlag: ActionParam.PrimitiveType<'boolean'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace proposeHypothesis {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new Hypothesis record proposing a falsifiable hypothesis in response to a detected research frontier.
+     * Generates and records a testable research hypothesis linked to a detected frontier.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: proposeHypothesis.Params,
@@ -132,12 +148,13 @@ export namespace proposeHypothesis {
 }
 
 /**
- * Creates a new Hypothesis record proposing a falsifiable hypothesis in response to a detected research frontier.
+ * Generates and records a testable research hypothesis linked to a detected frontier.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -145,16 +162,17 @@ export namespace proposeHypothesis {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} hypothesisStatement
- * @param {ActionParam.PrimitiveType<"boolean">} [isFalsifiable]
- * @param {ActionParam.PrimitiveType<"timestamp">} proposedTimestamp
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} proposedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} testableFlag
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface proposeHypothesis extends ActionDefinition<proposeHypothesis.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'proposeHypothesis';
-    description: 'Creates a new Hypothesis record proposing a falsifiable hypothesis in response to a detected research frontier.';
+    description: 'Generates and records a testable research hypothesis linked to a detected frontier.';
     displayName: 'Propose Hypothesis';
     modifiedEntities: {
       Hypothesis: {

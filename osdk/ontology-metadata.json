@@ -2,7 +2,7 @@
   "actionTypes": {
     "complete-actor-run": {
       "apiName": "complete-actor-run",
-      "description": "Marks an ActorRun as completed by setting the completedTimestamp and isSuccessful flag.",
+      "description": "Marks an actor run as completed and records the final validation digest.",
       "displayName": "Complete Actor Run",
       "operations": [
         {
@@ -11,12 +11,21 @@
         }
       ],
       "parameters": {
-        "completedTimestamp": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CompletedTimestamp",
+          "displayName": "CompletedAt",
           "required": true,
           "typeClasses": []
         },
@@ -74,15 +83,6 @@
             }
           }
         },
-        "frontiersDetected": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FrontiersDetected",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -118,30 +118,39 @@
             }
           }
         },
-        "isSuccessful": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSuccessful",
-          "required": false,
-          "typeClasses": []
-        },
-        "runId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunStatus",
           "required": true,
           "typeClasses": []
         },
-        "startedTimestamp": {
+        "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedTimestamp",
+          "displayName": "StartedAt",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +178,7 @@
     },
     "detect-research-frontier": {
       "apiName": "detect-research-frontier",
-      "description": "Creates a new ResearchFrontier record when the actor-kenkyusha mesh workflow identifies an active frontier within a discipline.",
+      "description": "Identifies and records a new emerging research frontier from citation and publication signals.",
       "displayName": "Detect Research Frontier",
       "operations": [
         {
@@ -178,13 +187,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "confidenceScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "ConfidenceScore",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -196,22 +214,22 @@
           "required": true,
           "typeClasses": []
         },
-        "detectionTimestamp": {
+        "detectedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "DetectionTimestamp",
+          "displayName": "DetectedAt",
           "required": true,
           "typeClasses": []
         },
-        "disciplineName": {
+        "disciplineScope": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DisciplineName",
-          "required": true,
+          "displayName": "DisciplineScope",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -259,12 +277,12 @@
             }
           }
         },
-        "frontierLabel": {
+        "frontierTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FrontierLabel",
+          "displayName": "FrontierTitle",
           "required": true,
           "typeClasses": []
         },
@@ -303,12 +321,21 @@
             }
           }
         },
-        "isActive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +363,7 @@
     },
     "gather-citation-evidence": {
       "apiName": "gather-citation-evidence",
-      "description": "Creates a new CitationEvidence record by retrieving a citation-grounded source relevant to a hypothesis.",
+      "description": "Retrieves and records citation-grounded evidence supporting or challenging a hypothesis.",
       "displayName": "Gather Citation Evidence",
       "operations": [
         {
@@ -345,6 +372,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "citationCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CitationCount",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,12 +479,12 @@
             }
           }
         },
-        "isPeerReviewed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsPeerReviewed",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -452,12 +497,21 @@
           "required": false,
           "typeClasses": []
         },
-        "retrievalTimestamp": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "retrievedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RetrievalTimestamp",
+          "displayName": "RetrievedAt",
           "required": true,
           "typeClasses": []
         },
@@ -467,15 +521,6 @@
           },
           "description": "",
           "displayName": "SourceDoi",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceTitle",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +548,7 @@
     },
     "propose-hypothesis": {
       "apiName": "propose-hypothesis",
-      "description": "Creates a new Hypothesis record proposing a falsifiable hypothesis in response to a detected research frontier.",
+      "description": "Generates and records a testable research hypothesis linked to a detected frontier.",
       "displayName": "Propose Hypothesis",
       "operations": [
         {
@@ -512,6 +557,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -619,30 +673,39 @@
           "required": true,
           "typeClasses": []
         },
-        "isFalsifiable": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFalsifiable",
-          "required": false,
-          "typeClasses": []
-        },
-        "proposedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ProposedTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "proposedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProposedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "testableFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "TestableFlag",
           "required": true,
           "typeClasses": []
         },
@@ -670,7 +733,7 @@
     },
     "register-academic-discipline": {
       "apiName": "register-academic-discipline",
-      "description": "Creates a new AcademicDiscipline record to begin monitoring a discipline for research frontiers.",
+      "description": "Registers a new academic discipline for frontier scanning by the kenkyusha actor.",
       "displayName": "Register Academic Discipline",
       "operations": [
         {
@@ -679,13 +742,22 @@
         }
       ],
       "parameters": {
-        "activeFrontierCount": {
+        "activeFlag": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "ActiveFrontierCount",
-          "required": true,
+          "displayName": "ActiveFlag",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -795,21 +867,30 @@
             }
           }
         },
-        "isMonitored": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsMonitored",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastScanTimestamp": {
+        "registrationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastScanTimestamp",
+          "displayName": "RegistrationTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -837,7 +918,7 @@
     },
     "start-actor-run": {
       "apiName": "start-actor-run",
-      "description": "Creates a new ActorRun record when a KSE mesh trigger initiates execution of the kenkyusha workflow.",
+      "description": "Initiates a new governed execution of the kenkyusha knowledge actor.",
       "displayName": "Start Actor Run",
       "operations": [
         {
@@ -846,12 +927,21 @@
         }
       ],
       "parameters": {
-        "completedTimestamp": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CompletedTimestamp",
+          "displayName": "CompletedAt",
           "required": true,
           "typeClasses": []
         },
@@ -909,15 +999,6 @@
             }
           }
         },
-        "frontiersDetected": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FrontiersDetected",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -953,30 +1034,39 @@
             }
           }
         },
-        "isSuccessful": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSuccessful",
-          "required": false,
-          "typeClasses": []
-        },
-        "runId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunStatus",
           "required": true,
           "typeClasses": []
         },
-        "startedTimestamp": {
+        "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedTimestamp",
+          "displayName": "StartedAt",
           "required": true,
           "typeClasses": []
         },
@@ -1005,117 +1095,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-actor-kenkyusha under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AcademicDiscipline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,12 +1206,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "discipline",
+          "apiName": "disciplineRecord",
           "cardinality": "ONE",
-          "displayName": "discipline",
+          "displayName": "disciplineRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ResearchFrontier.frontier-belongs-to-discipline.AcademicDiscipline",
+          "linkTypeRid": "ri.ResearchFrontier.frontier-discipline.AcademicDiscipline",
           "objectTypeApiName": "ResearchFrontier",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.actor-kenkyusha-research-frontier-to-repository-anchor.AcademicDiscipline",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.actor-kenkyusha-research-frontier-to-canonical-parent.AcademicDiscipline",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1137,7 +1237,7 @@
         "aliases": [],
         "apiName": "AcademicDiscipline",
         "datasources": [],
-        "description": "A public academic discipline tracked by actor-kenkyusha for frontier detection.",
+        "description": "A registered public academic discipline tracked by the kenkyusha actor for frontier detection and hypothesis grounding.",
         "displayName": "Academic Discipline",
         "icon": {
           "color": "#2D72D2",
@@ -1147,12 +1247,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeFrontierCount": {
+          "activeFlag": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "ActiveFrontierCount",
-            "rid": "ri.AcademicDiscipline.activeFrontierCount",
+            "displayName": "ActiveFlag",
+            "rid": "ri.AcademicDiscipline.activeFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AcademicDiscipline.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1243,24 +1355,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMonitored": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsMonitored",
-            "rid": "ri.AcademicDiscipline.isMonitored",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AcademicDiscipline.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastScanTimestamp": {
+          "registrationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastScanTimestamp",
-            "rid": "ri.AcademicDiscipline.lastScanTimestamp",
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.AcademicDiscipline.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AcademicDiscipline.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1301,7 +1425,7 @@
     "ActorRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1310,19 +1434,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "detectedFrontiers",
+          "apiName": "runRecords",
           "cardinality": "MANY",
-          "displayName": "detectedFrontiers",
-          "linkTypeRid": "ri.ActorRun.run-detected-frontier.ResearchFrontier",
+          "displayName": "runRecords",
+          "linkTypeRid": "ri.ActorRun.run-frontier.ResearchFrontier",
           "objectTypeApiName": "ResearchFrontier",
           "status": "ACTIVE"
         },
         {
-          "apiName": "trigger",
+          "apiName": "runRecord",
           "cardinality": "ONE",
-          "displayName": "trigger",
+          "displayName": "runRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MeshTrigger.trigger-initiated-run.ActorRun",
+          "linkTypeRid": "ri.MeshTrigger.trigger-run.ActorRun",
           "objectTypeApiName": "MeshTrigger",
           "status": "ACTIVE"
         }
@@ -1331,7 +1455,7 @@
         "aliases": [],
         "apiName": "ActorRun",
         "datasources": [],
-        "description": "A single execution of the actor-kenkyusha mesh workflow, triggered by a KSE topic event.",
+        "description": "A single governed execution of the kenkyusha knowledge actor, tracking lifecycle from start through completion.",
         "displayName": "Actor Run",
         "icon": {
           "color": "#2D72D2",
@@ -1341,12 +1465,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "completedTimestamp": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CompletedTimestamp",
-            "rid": "ri.ActorRun.completedTimestamp",
+            "displayName": "CompletedAt",
+            "rid": "ri.ActorRun.completedAt",
             "status": {
               "type": "active"
             },
@@ -1401,18 +1537,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "frontiersDetected": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FrontiersDetected",
-            "rid": "ri.ActorRun.frontiersDetected",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1425,36 +1549,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSuccessful": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsSuccessful",
-            "rid": "ri.ActorRun.isSuccessful",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunId",
-            "rid": "ri.ActorRun.runId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorRun.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedTimestamp": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunStatus",
+            "rid": "ri.ActorRun.runStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedTimestamp",
-            "rid": "ri.ActorRun.startedTimestamp",
+            "displayName": "StartedAt",
+            "rid": "ri.ActorRun.startedAt",
             "status": {
               "type": "active"
             },
@@ -1495,7 +1631,7 @@
     "CitationEvidence": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1504,10 +1640,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "evidenceItems",
+          "apiName": "evidenceRecords",
           "cardinality": "MANY",
-          "displayName": "evidenceItems",
-          "linkTypeRid": "ri.CitationEvidence.evidence-supports-hypothesis.Hypothesis",
+          "displayName": "evidenceRecords",
+          "linkTypeRid": "ri.CitationEvidence.evidence-hypothesis.Hypothesis",
           "objectTypeApiName": "Hypothesis",
           "status": "ACTIVE"
         }
@@ -1516,7 +1652,7 @@
         "aliases": [],
         "apiName": "CitationEvidence",
         "datasources": [],
-        "description": "A citation-grounded evidence item gathered by actor-kenkyusha to support or refute a hypothesis.",
+        "description": "A citation-grounded evidence item gathered by the actor to support or challenge a hypothesis.",
         "displayName": "Citation Evidence",
         "icon": {
           "color": "#2D72D2",
@@ -1526,6 +1662,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CitationEvidence.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "citationCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CitationCount",
+            "rid": "ri.CitationEvidence.citationCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1586,12 +1746,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPeerReviewed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPeerReviewed",
-            "rid": "ri.CitationEvidence.isPeerReviewed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CitationEvidence.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1610,12 +1770,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retrievalTimestamp": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CitationEvidence.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "retrievedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RetrievalTimestamp",
-            "rid": "ri.CitationEvidence.retrievalTimestamp",
+            "displayName": "RetrievedAt",
+            "rid": "ri.CitationEvidence.retrievedAt",
             "status": {
               "type": "active"
             },
@@ -1628,18 +1800,6 @@
             },
             "displayName": "SourceDoi",
             "rid": "ri.CitationEvidence.sourceDoi",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceTitle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceTitle",
-            "rid": "ri.CitationEvidence.sourceTitle",
             "status": {
               "type": "active"
             },
@@ -1680,7 +1840,7 @@
     "Hypothesis": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1689,19 +1849,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "hypotheses",
+          "apiName": "hypothesisRecords",
           "cardinality": "MANY",
-          "displayName": "hypotheses",
-          "linkTypeRid": "ri.Hypothesis.hypothesis-proposed-for-frontier.ResearchFrontier",
+          "displayName": "hypothesisRecords",
+          "linkTypeRid": "ri.Hypothesis.hypothesis-frontier.ResearchFrontier",
           "objectTypeApiName": "ResearchFrontier",
           "status": "ACTIVE"
         },
         {
-          "apiName": "hypothesis",
+          "apiName": "hypothesisRecord",
           "cardinality": "ONE",
-          "displayName": "hypothesis",
+          "displayName": "hypothesisRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CitationEvidence.evidence-supports-hypothesis.Hypothesis",
+          "linkTypeRid": "ri.CitationEvidence.evidence-hypothesis.Hypothesis",
           "objectTypeApiName": "CitationEvidence",
           "status": "ACTIVE"
         }
@@ -1710,7 +1870,7 @@
         "aliases": [],
         "apiName": "Hypothesis",
         "datasources": [],
-        "description": "A proposed hypothesis generated by actor-kenkyusha in response to a detected research frontier.",
+        "description": "A proposed research hypothesis generated by the kenkyusha actor from a detected frontier.",
         "displayName": "Hypothesis",
         "icon": {
           "color": "#2D72D2",
@@ -1720,6 +1880,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Hypothesis.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1804,36 +1976,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFalsifiable": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsFalsifiable",
-            "rid": "ri.Hypothesis.isFalsifiable",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "proposedTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ProposedTimestamp",
-            "rid": "ri.Hypothesis.proposedTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.Hypothesis.status",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Hypothesis.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProposedAt",
+            "rid": "ri.Hypothesis.proposedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Hypothesis.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "testableFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "TestableFlag",
+            "rid": "ri.Hypothesis.testableFlag",
             "status": {
               "type": "active"
             },
@@ -1874,7 +2058,7 @@
     "MeshTrigger": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1883,10 +2067,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "initiatedRuns",
+          "apiName": "triggerRecords",
           "cardinality": "MANY",
-          "displayName": "initiatedRuns",
-          "linkTypeRid": "ri.MeshTrigger.trigger-initiated-run.ActorRun",
+          "displayName": "triggerRecords",
+          "linkTypeRid": "ri.MeshTrigger.trigger-run.ActorRun",
           "objectTypeApiName": "ActorRun",
           "status": "ACTIVE"
         }
@@ -1895,7 +2079,7 @@
         "aliases": [],
         "apiName": "MeshTrigger",
         "datasources": [],
-        "description": "A KSE topic event that triggers execution of the actor-kenkyusha mesh component.",
+        "description": "A KOTOBA Mesh trigger event that initiates or routes work to the kenkyusha actor on the KSE.",
         "displayName": "Mesh Trigger",
         "icon": {
           "color": "#2D72D2",
@@ -1905,12 +2089,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeshTrigger.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.MeshTrigger.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dispatchedFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DispatchedFlag",
+            "rid": "ri.MeshTrigger.dispatchedFlag",
             "status": {
               "type": "active"
             },
@@ -1965,36 +2173,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isProcessed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsProcessed",
-            "rid": "ri.MeshTrigger.isProcessed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "payloadSizeBytes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PayloadSizeBytes",
-            "rid": "ri.MeshTrigger.payloadSizeBytes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "topic": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Topic",
-            "rid": "ri.MeshTrigger.topic",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeshTrigger.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "payloadDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PayloadDigest",
+            "rid": "ri.MeshTrigger.payloadDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeshTrigger.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "topicPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TopicPath",
+            "rid": "ri.MeshTrigger.topicPath",
             "status": {
               "type": "active"
             },
@@ -2036,18 +2256,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "zoneTier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ZoneTier",
-            "rid": "ri.MeshTrigger.zoneTier",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.MeshTrigger",
@@ -2059,7 +2267,7 @@
     "ResearchFrontier": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2068,28 +2276,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "frontiers",
+          "apiName": "frontierRecords",
           "cardinality": "MANY",
-          "displayName": "frontiers",
-          "linkTypeRid": "ri.ResearchFrontier.frontier-belongs-to-discipline.AcademicDiscipline",
+          "displayName": "frontierRecords",
+          "linkTypeRid": "ri.ResearchFrontier.frontier-discipline.AcademicDiscipline",
           "objectTypeApiName": "AcademicDiscipline",
           "status": "ACTIVE"
         },
         {
-          "apiName": "frontier",
+          "apiName": "frontierRecord",
           "cardinality": "ONE",
-          "displayName": "frontier",
+          "displayName": "frontierRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Hypothesis.hypothesis-proposed-for-frontier.ResearchFrontier",
+          "linkTypeRid": "ri.Hypothesis.hypothesis-frontier.ResearchFrontier",
           "objectTypeApiName": "Hypothesis",
           "status": "ACTIVE"
         },
         {
-          "apiName": "run",
+          "apiName": "frontierRecordRef4",
           "cardinality": "ONE",
-          "displayName": "run",
+          "displayName": "frontierRecordRef4",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorRun.run-detected-frontier.ResearchFrontier",
+          "linkTypeRid": "ri.ActorRun.run-frontier.ResearchFrontier",
           "objectTypeApiName": "ActorRun",
           "status": "ACTIVE"
         }
@@ -2098,7 +2306,7 @@
         "aliases": [],
         "apiName": "ResearchFrontier",
         "datasources": [],
-        "description": "A detected frontier of active inquiry within a public academic discipline, identified by actor-kenkyusha's mesh workflow.",
+        "description": "A detected emerging research frontier identified by the kenkyusha actor across academic disciplines.",
         "displayName": "Research Frontier",
         "icon": {
           "color": "#2D72D2",
@@ -2108,6 +2316,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResearchFrontier.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "confidenceScore": {
             "dataType": {
               "type": "double"
@@ -2132,24 +2352,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "detectionTimestamp": {
+          "detectedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DetectionTimestamp",
-            "rid": "ri.ResearchFrontier.detectionTimestamp",
+            "displayName": "DetectedAt",
+            "rid": "ri.ResearchFrontier.detectedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "disciplineName": {
+          "disciplineScope": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DisciplineName",
-            "rid": "ri.ResearchFrontier.disciplineName",
+            "displayName": "DisciplineScope",
+            "rid": "ri.ResearchFrontier.disciplineScope",
             "status": {
               "type": "active"
             },
@@ -2192,12 +2412,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "frontierLabel": {
+          "frontierTitle": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FrontierLabel",
-            "rid": "ri.ResearchFrontier.frontierLabel",
+            "displayName": "FrontierTitle",
+            "rid": "ri.ResearchFrontier.frontierTitle",
             "status": {
               "type": "active"
             },
@@ -2216,12 +2436,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ResearchFrontier.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResearchFrontier.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResearchFrontier.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2258,54 +2490,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "actorKenkyushaResearchFrontierGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "actorKenkyushaResearchFrontierGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.actor-kenkyusha-research-frontier-to-repository-anchor.AcademicDiscipline",
+          "objectTypeApiName": "AcademicDiscipline",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "actorKenkyushaResearchFrontierDomainItems",
+          "cardinality": "MANY",
+          "displayName": "actorKenkyushaResearchFrontierDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.actor-kenkyusha-research-frontier-to-canonical-parent.AcademicDiscipline",
+          "objectTypeApiName": "AcademicDiscipline",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiActorKenkyusha",
-    "description": "Ontology for actor-kenkyusha's research-knowledge workflow: detecting research frontiers, proposing hypotheses, and gathering citation-grounded evidence across public academic disciplines.",
+    "description": "Governed ontology for the actor-kenkyusha research-frontier knowledge actor that detects emerging academic frontiers, proposes hypotheses, and gathers citation-grounded evidence across public discipli",
     "displayName": "Kenkyusha Research Frontier Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-actor-kenkyusha-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
